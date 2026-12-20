@@ -54,7 +54,7 @@ h1 em{display:block;padding-left:.5em;color:var(--accent)}
 
 .photo{position:relative;transform:rotate(2.5deg);background:var(--card);padding:12px 12px 44px;border-radius:6px;box-shadow:0 1px 0 var(--line),0 18px 40px -18px rgba(0,0,0,.35);transition:transform .3s}
 .photo:hover{transform:rotate(0)}
-.photo img,.photo svg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.photo img,.photo svg{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:55% 60%;border-radius:3px}
 .photo figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:19px;color:var(--muted)}
 
 /* about */
@@ -325,7 +325,7 @@ footer{overflow:hidden;padding:0 1.5vw;user-select:none;pointer-events:none}
       linkedin: "https://www.linkedin.com/in/keshav-v9",
       email: "ksvarma2@illinois.edu",
     },
-    photo: "", // e.g. "photo.jpg" placed next to this file
+    photo: "photo.jpg", // e.g. "photo.jpg" placed next to this file
     caption: "that's me",
     wordmark: "keshav varma",
   };
