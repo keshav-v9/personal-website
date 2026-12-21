@@ -208,7 +208,7 @@ footer{overflow:hidden;padding:0 1.5vw;user-select:none;pointer-events:none}
     bio: [
       "i study computer science & economics @ [uiuc](https://illinois.edu)",
       "i conduct research at the uiuc fintech lab",
-      "right now, i'm working on [fifo ghost](#fifo-ghost), a c++ nasdaq order-book simulator that measures how much backtests overstate market-making profits",
+      "right now, i'm working on [fifo ghost](#fifo-ghost), a nasdaq order-book simulator written in rattle that measures how much backtests overstate market-making profits",
       "i taught kids python and javascript at [code ninjas](https://www.codeninjas.com)",
       "outside of coding, i love playing pickleball and going to the gym",
     ],
@@ -217,10 +217,10 @@ footer{overflow:hidden;padding:0 1.5vw;user-select:none;pointer-events:none}
       {
         id: "fifo-ghost",
         name: "fifo ghost",
-        tag: "c++20 · made in rattle",
+        tag: "rattle · market microstructure",
         status: "in progress",
         summary: "rebuilds nasdaq's full order book from raw totalview-itch 5.0 data, then places a \"ghost\" market-maker quote at its exact spot in the real fifo queue. it compares naive, level-2 and queue-exact fill models to show how much ordinary backtests inflate market-making pnl, and why.",
-        points: ["made in rattle", "zero-copy itch 5.0 parser and cache-aware order book", "four fill models, from naive touch to queue-exact (l3)", "avellaneda-stoikov market maker with latency-modeled cancels", "tail-latency benchmarks at p50 / p99 / p99.9"],
+        points: ["written in rattle", "zero-copy itch 5.0 parser and cache-aware order book", "four fill models, from naive touch to queue-exact (l3)", "avellaneda-stoikov market maker with latency-modeled cancels", "tail-latency benchmarks at p50 / p99 / p99.9"],
         link: "https://github.com/keshav-v9/fifo-ghost",
       },
       {
