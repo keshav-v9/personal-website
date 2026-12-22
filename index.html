@@ -69,7 +69,8 @@ h2{font-size:clamp(34px,4vw,46px);line-height:1.05;font-style:italic}
 .fun b{white-space:nowrap;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:24px;color:var(--accent)}
 .note{margin-top:10px;font-size:13px;color:var(--muted);opacity:.8}
 
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);padding:clamp(8px,2vh,24px) 0 clamp(44px,7vh,80px);align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px);padding:clamp(8px,2vh,24px) 0 clamp(44px,7vh,80px);align-items:start}
+.split.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sub{margin:10px 0 22px;color:var(--muted);font-size:15px}
 .split .pname{font-size:clamp(24px,2.4vw,30px)}
 .split .pbody p{font-size:17px}
@@ -127,7 +128,7 @@ footer{overflow:hidden;padding:0 1.5vw;user-select:none;pointer-events:none}
   .hero{grid-template-columns:minmax(0,1fr);padding-top:28px}
   .photo{max-width:260px;justify-self:center;order:-1}
   .about{grid-template-columns:minmax(0,1fr);gap:20px}
-  .split{grid-template-columns:minmax(0,1fr)}
+  .split,.split.two{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
   .wrap{width:min(100% - 32px,1120px)}
@@ -182,7 +183,7 @@ footer{overflow:hidden;padding:0 1.5vw;user-select:none;pointer-events:none}
           <div class="plist" id="plist"></div>
         </details>
       </div>
-      <div class="col" id="open-source">
+      <div class="col" id="open-source" hidden>
         <h2 class="serif">open source</h2>
         <p class="sub">pull requests i've opened on projects i use.</p>
         <details class="pall" id="oall">
@@ -288,6 +289,7 @@ footer{overflow:hidden;padding:0 1.5vw;user-select:none;pointer-events:none}
       },
     ],
     // open source: one entry per project, with the pull requests you opened there
+    showOpenSource: false, // set to true to bring the open source section back
     openSource: [
       { repo: "openpredictionmarkets/socialpredict", prs: 7, link: "https://github.com/openpredictionmarkets/socialpredict/pulls?q=is%3Apr+author%3Akeshav-v9", lines: [
         "removed 71 redundant http checks across 32 files (−384 lines)",
@@ -346,7 +348,8 @@ footer{overflow:hidden;padding:0 1.5vw;user-select:none;pointer-events:none}
   $("bio").innerHTML = me.bio.map((l, i) =>
     `<li class="reveal" style="--d:${360 + i * 70}ms">${md(l)}</li>`).join("");
 
-  $("nav").innerHTML = '<a href="#projects">projects</a><a href="#open-source">open source</a>' + Object.entries(me.links).map(([k, v]) => {
+  if (me.showOpenSource) { $("open-source").hidden = false; document.querySelector(".split").classList.add("two"); }
+  $("nav").innerHTML = '<a href="#projects">projects</a>' + (me.showOpenSource ? '<a href="#open-source">open source</a>' : '') + Object.entries(me.links).map(([k, v]) => {
     const href = k === "email" ? "mailto:" + v : v;
     return `<a href="${esc(href)}" title="${esc(k === "email" ? v : k)}" target="_blank" rel="noopener noreferrer">${k}<span>↗</span></a>`;
   }).join("") + '<button class="toggle" id="toggle" type="button"></button>';
